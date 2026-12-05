@@ -35,13 +35,13 @@ class DatabaseSeeder extends Seeder
         }
 
         $cs2 = Game::updateOrCreate(['slug' => 'counter-strike-2'], [
-            'name' => 'Counter-Strike 2', 'short_name' => 'CS2', 'is_active' => true,
+            'name' => 'Counter-Strike 2', 'short_name' => 'CS2', 'cover_url' => 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=78', 'is_active' => true,
         ]);
-        Game::updateOrCreate(['slug' => 'valorant'], [
-            'name' => 'VALORANT', 'short_name' => 'VAL', 'is_active' => true,
+        $valorant = Game::updateOrCreate(['slug' => 'valorant'], [
+            'name' => 'VALORANT', 'short_name' => 'VAL', 'cover_url' => 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1400&q=78', 'is_active' => true,
         ]);
-        Game::updateOrCreate(['slug' => 'dota-2'], [
-            'name' => 'Dota 2', 'short_name' => 'DOTA', 'is_active' => true,
+        $dota = Game::updateOrCreate(['slug' => 'dota-2'], [
+            'name' => 'Dota 2', 'short_name' => 'DOTA', 'cover_url' => 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=78', 'is_active' => true,
         ]);
 
         $team = Team::updateOrCreate(['tag' => 'VRTX'], [
@@ -138,6 +138,38 @@ class DatabaseSeeder extends Seeder
             'starts_at' => now()->addDays(8),
             'status' => 'published',
         ]);
+        $valorantOpen = Tournament::updateOrCreate(['slug' => 'valorant-open-series'], [
+            'game_id' => $valorant->id,
+            'organizer_id' => $users['organizer@arena.test']->id,
+            'title' => 'VALORANT OPEN SERIES',
+            'description' => 'Открытая серия по VALORANT. Собери стабильный состав и пройди сетку до финала.',
+            'rules' => 'Single elimination. Матчи проводятся по расписанию организатора.',
+            'format' => 'single_elimination',
+            'participant_type' => 'team',
+            'team_size' => 5,
+            'max_participants' => 16,
+            'prize_pool' => '25 000 ₽',
+            'registration_starts_at' => now()->subDays(2),
+            'registration_ends_at' => now()->addDays(5),
+            'starts_at' => now()->addDays(7),
+            'status' => 'published',
+        ]);
+        $dotaPrime = Tournament::updateOrCreate(['slug' => 'dota-prime-arena'], [
+            'game_id' => $dota->id,
+            'organizer_id' => $users['organizer@arena.test']->id,
+            'title' => 'DOTA PRIME ARENA',
+            'description' => 'Текущий турнир Dota 2: команды уже в сетке, следи за матчами и результатами.',
+            'rules' => 'Single elimination. Победитель определяется по результату серии.',
+            'format' => 'single_elimination',
+            'participant_type' => 'team',
+            'team_size' => 5,
+            'max_participants' => 8,
+            'prize_pool' => '30 000 ₽',
+            'registration_starts_at' => now()->subDays(10),
+            'registration_ends_at' => now()->subDays(2),
+            'starts_at' => now()->subHours(2),
+            'status' => 'ongoing',
+        ]);
         $campus = Tournament::updateOrCreate(['slug' => 'campus-clash-01'], [
             'game_id' => $cs2->id,
             'organizer_id' => $users['organizer@arena.test']->id,
@@ -165,6 +197,10 @@ class DatabaseSeeder extends Seeder
             [$invitational, $fourthTeam, $users['captain3@arena.test'], 'accepted'],
             [$winter, $thirdTeam, $users['captain2@arena.test'], 'pending'],
             [$winter, $fourthTeam, $users['captain3@arena.test'], 'pending'],
+            [$valorantOpen, $team, $users['captain@arena.test'], 'accepted'],
+            [$valorantOpen, $thirdTeam, $users['captain2@arena.test'], 'accepted'],
+            [$dotaPrime, $secondTeam, $users['player2@arena.test'], 'accepted'],
+            [$dotaPrime, $fourthTeam, $users['captain3@arena.test'], 'accepted'],
             [$campus, $team, $users['captain@arena.test'], 'accepted'],
             [$campus, $secondTeam, $users['player2@arena.test'], 'accepted'],
             [$campus, $thirdTeam, $users['captain2@arena.test'], 'accepted'],
@@ -181,6 +217,7 @@ class DatabaseSeeder extends Seeder
             [$invitational, 1, 1, $team, $secondTeam, now()->subHours(3), 13, 8, $team, 'completed', 'Mirage'],
             [$invitational, 1, 2, $thirdTeam, $fourthTeam, now()->subHours(2), 7, 13, $fourthTeam, 'completed', 'Ancient'],
             [$invitational, 2, 1, $team, $fourthTeam, now()->addHours(2), null, null, null, 'scheduled', 'Inferno'],
+            [$dotaPrime, 1, 1, $secondTeam, $fourthTeam, now()->addMinutes(45), null, null, null, 'scheduled', 'Ancient'],
             [$campus, 1, 1, $team, $secondTeam, now()->subDays(10), 16, 12, $team, 'completed', 'Nuke'],
             [$campus, 1, 2, $thirdTeam, $fourthTeam, now()->subDays(10), 13, 11, $thirdTeam, 'completed', 'Anubis'],
             [$campus, 2, 1, $team, $thirdTeam, now()->subDays(9), 2, 0, $team, 'completed', 'Mirage'],
