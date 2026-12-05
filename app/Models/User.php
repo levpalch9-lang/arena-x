@@ -12,13 +12,13 @@ class User extends Authenticatable
 
     protected $table = 'users';
 
-    protected $fillable = ['name', 'email', 'password', 'nickname', 'role', 'avatar_url'];
+    protected $fillable = ['name', 'email', 'password', 'nickname', 'role', 'avatar_url', 'is_suspended'];
 
     protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array
     {
-        return ['email_verified_at' => 'datetime', 'password' => 'hashed'];
+        return ['email_verified_at' => 'datetime', 'password' => 'hashed', 'is_suspended' => 'boolean'];
     }
 
     public function isAdmin(): bool { return $this->role === 'admin'; }
