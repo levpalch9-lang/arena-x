@@ -41,7 +41,7 @@
     <main>
         <section class="hero">
             <div class="hero-main">
-                <div class="eyebrow"><span class="eyebrow-line"></span> НЕЗАВИСИМАЯ ТУРНИРНАЯ ПЛАТФОРМА <span class="eyebrow-index">01 — 04</span></div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> ТУРНИРЫ. / НЕЗАВИСИМАЯ ПЛАТФОРМА <span class="eyebrow-index">01 — 04</span></div>
                 <h1>Игра решает.<br><em>История остаётся.</em></h1>
                 <p class="hero-lead">Турниры, команды и матчи — в одной системе. Собирай состав, проходи сетку и доказывай результат на сервере, а не на словах.</p>
                 <div class="hero-cta">
@@ -84,7 +84,7 @@
 
         <section class="section-block" id="tournaments">
             <div class="section-heading">
-                <div><span class="section-index">02 / OPEN REGISTRATION</span><h2>На старт<span class="heading-period">.</span></h2></div>
+                <div><span class="section-index">02 / OPEN REGISTRATION</span><h2>Ближайшие турниры<span class="heading-period">.</span></h2></div>
                 <a class="text-link" href="{{ route('tournaments.index') }}">Все турниры <span>↗</span></a>
             </div>
             <div class="tournament-list">
