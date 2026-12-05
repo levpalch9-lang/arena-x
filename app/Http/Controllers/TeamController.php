@@ -7,11 +7,14 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class TeamController extends Controller
 {
+    private const MAX_ROSTER_SIZE = 10;
+
     public function index(Request $request): View
     {
         $teams = $request->user()->teams()->with(['captain', 'members'])->get();
@@ -26,20 +29,24 @@ class TeamController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $user = $request->user();
+        abort_if($user->teams()->exists(), 422, 'Сначала выйди из текущей команды, чтобы создать новую.');
+
         $data = $request->validate([
             'name' => ['required', 'string', 'min:3', 'max:80', 'unique:teams,name'],
             'tag' => ['required', 'string', 'min:2', 'max:12', 'alpha_dash', 'unique:teams,tag'],
             'description' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $team = DB::transaction(function () use ($request, $data): Team {
-            $team = Team::create($data + ['captain_id' => $request->user()->id]);
-            $team->members()->attach($request->user()->id, [
+        $team = DB::transaction(function () use ($user, $data): Team {
+            $team = Team::create($data + ['captain_id' => $user->id]);
+            $team->members()->attach($user->id, [
                 'member_role' => 'captain',
                 'joined_at' => now(),
             ]);
-            if ($request->user()->role === 'player') {
-                $request->user()->update(['role' => 'captain']);
+
+            if ($user->role === 'player') {
+                $user->update(['role' => 'captain']);
             }
 
             return $team;
@@ -65,19 +72,42 @@ class TeamController extends Controller
             return back()->withErrors(['member' => 'Игрок с таким email или никнеймом не найден.']);
         }
 
-        if ($team->members()->whereKey($member->id)->exists()) {
-            return back()->withErrors(['member' => 'Этот игрок уже состоит в команде.']);
-        }
+        return DB::transaction(function () use ($team, $member): RedirectResponse {
+            $lockedTeam = Team::query()->lockForUpdate()->findOrFail($team->id);
 
-        $team->members()->attach($member->id, ['member_role' => 'player', 'joined_at' => now()]);
+            if ($lockedTeam->members()->whereKey($member->id)->exists()) {
+                return back()->withErrors(['member' => 'Этот игрок уже состоит в команде.']);
+            }
 
-        return back()->with('success', 'Игрок '.$member->nickname.' добавлен в состав.');
+            if ($member->teams()->exists()) {
+                return back()->withErrors(['member' => 'Игрок уже состоит в другой команде. Сначала он должен покинуть её.']);
+            }
+
+            if ($member->role !== 'player') {
+                return back()->withErrors(['member' => 'В состав можно добавить только игрока без роли капитана или организатора.']);
+            }
+
+            if ($lockedTeam->members()->count() >= self::MAX_ROSTER_SIZE) {
+                return back()->withErrors(['member' => 'В команде уже максимальный состав — '.self::MAX_ROSTER_SIZE.' человек.']);
+            }
+
+            $lockedTeam->members()->attach($member->id, [
+                'member_role' => 'player',
+                'joined_at' => now(),
+            ]);
+
+            return back()->with('success', 'Игрок '.$member->nickname.' добавлен в состав.');
+        });
     }
 
     public function removeMember(Request $request, Team $team, User $member): RedirectResponse
     {
         abort_unless($request->user()->isAdmin() || $team->captain_id === $request->user()->id, 403);
         abort_if($member->id === $team->captain_id, 422, 'Капитана нельзя удалить из команды.');
+
+        if (! $team->members()->whereKey($member->id)->exists()) {
+            return back()->withErrors(['member' => 'Игрок не состоит в этой команде.']);
+        }
 
         $team->members()->detach($member->id);
 
