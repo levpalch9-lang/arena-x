@@ -128,6 +128,25 @@ class AdminController extends Controller
             : 'Дисциплина скрыта из выбора новых турниров. Существующие турниры сохранены.');
     }
 
+    public function toggleSuspension(Request $request, User $user): RedirectResponse
+    {
+        abort_if($request->user()->id === $user->id, 422, 'Нельзя ограничить собственный аккаунт.');
+
+        if ($user->role === 'admin' && ! $user->is_suspended) {
+            abort_if(
+                User::query()->where('role', 'admin')->where('is_suspended', false)->count() <= 1,
+                422,
+                'Нельзя заблокировать последнего активного администратора.'
+            );
+        }
+
+        $user->update(['is_suspended' => ! $user->is_suspended]);
+
+        return back()->with('success', $user->is_suspended
+            ? 'Аккаунт временно заблокирован. Активные сессии будут завершены при следующем запросе.'
+            : 'Доступ к аккаунту восстановлен.');
+    }
+
     public function updateRole(Request $request, User $user): RedirectResponse
     {
         abort_if($request->user()->id === $user->id, 422, 'Нельзя изменить собственную роль из этой панели.');
