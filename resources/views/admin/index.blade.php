@@ -35,6 +35,7 @@
 <a class="side-link" href="#tournaments"><span class="side-icon">⌁</span>Турниры</a>
 <a class="side-link" href="#registrations"><span class="side-icon">◇</span>Заявки</a>
 <a class="side-link" href="#matches"><span class="side-icon">▤</span>Матчи</a>
+<a class="side-link" href="#games"><span class="side-icon">◈</span>Дисциплины</a>
 </nav>
 <div class="side-bottom"><a class="side-link" href="{{ route('dashboard') }}">Личный кабинет</a><a class="side-link" href="{{ route('home') }}">Открыть сайт ↗</a></div>
 </aside>
@@ -119,8 +120,42 @@
 </tbody></table></div><div class="pagination">{{ $matches->links() }}</div>
 </section>
 
+<section class="section" id="games">
+<div class="section-head"><div><div class="section-code">05 / GAME CATALOGUE</div><h2>Игровые дисциплины</h2></div><p>{{ $gamesCount }} дисциплин · активные доступны при создании турниров</p></div>
+<form class="filters" method="POST" action="{{ route('admin.games.store') }}">
+@csrf
+<input name="name" required maxlength="100" placeholder="Название игры">
+<input name="short_name" maxlength="30" placeholder="Краткое название">
+<input name="slug" required maxlength="120" placeholder="slug (например, counter-strike-2)">
+<input name="cover_url" type="url" placeholder="URL обложки (необязательно)">
+<button type="submit">Добавить дисциплину</button>
+</form>
+<div class="table-wrap"><table><thead><tr><th>ДИСЦИПЛИНА</th><th>SLUG</th><th>ТУРНИРЫ</th><th>СОСТОЯНИЕ</th><th>ИЗМЕНИТЬ</th><th>ДОСТУПНОСТЬ</th></tr></thead><tbody>
+@forelse($games as $game)
+<tr>
+<td><span class="primary-text">{{ $game->name }}</span><span class="secondary">{{ $game->short_name ?: 'Без сокращения' }}</span></td>
+<td><span class="tag neutral">{{ $game->slug }}</span></td>
+<td>{{ $game->tournaments_count }}</td>
+<td><span class="tag {{ $game->is_active ? 'good' : 'bad' }}">{{ $game->is_active ? 'ACTIVE' : 'HIDDEN' }}</span></td>
+<td>
+<form class="inline-form" method="POST" action="{{ route('admin.games.update',$game) }}">
+@csrf @method('PATCH')
+<input name="name" aria-label="Название игры" value="{{ $game->name }}" required maxlength="100">
+<input name="short_name" aria-label="Краткое название" value="{{ $game->short_name }}" maxlength="30">
+<input name="slug" aria-label="Slug" value="{{ $game->slug }}" required maxlength="120">
+<input name="cover_url" aria-label="URL обложки" value="{{ $game->cover_url }}" placeholder="URL обложки">
+<button class="mini-btn accent" type="submit">Сохранить</button>
+</form>
+</td>
+<td><form method="POST" action="{{ route('admin.games.toggle',$game) }}">@csrf @method('PATCH')<button class="mini-btn" type="submit">{{ $game->is_active ? 'Скрыть' : 'Включить' }}</button></form></td>
+</tr>
+@empty<tr><td colspan="6" class="empty">Игровые дисциплины ещё не добавлены.</td></tr>@endforelse
+</tbody></table></div>
+<p style="padding:0 15px 13px;color:var(--a-muted);font-size:9px">Скрытие дисциплины не удаляет её турниры и результаты. Она перестаёт появляться только в форме создания новых турниров.</p>
+</section>
+
 <section class="section">
-<div class="section-head"><div><div class="section-code">05 / PLATFORM</div><h2>Состояние платформы</h2></div><span class="tag good">OPERATING</span></div>
+<div class="section-head"><div><div class="section-code">06 / PLATFORM</div><h2>Состояние платформы</h2></div><span class="tag good">OPERATING</span></div>
 <div class="quick-grid">
 <a class="quick-link" href="{{ route('organizer.tournaments.create') }}"><b>01 / CREATE</b>Создать турнир</a>
 <a class="quick-link" href="{{ route('tournaments.index') }}"><b>02 / PUBLIC</b>Проверить каталог</a>
