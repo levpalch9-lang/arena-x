@@ -259,7 +259,7 @@ class CompetitionManagementTest extends TestCase
         ]);
 
         $this->actingAs($this->admin)
-            ->get(route('admin.index'))
+            ->get(route('admin.section', 'registrations'))
             ->assertOk()
             ->assertSee('Заявки на модерации')
             ->assertSee('Принять')
