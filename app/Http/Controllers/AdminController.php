@@ -90,6 +90,43 @@ class AdminController extends Controller
         ]);
     }
 
+    public function storeGame(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:100', 'unique:games,name'],
+            'short_name' => ['nullable', 'string', 'max:30'],
+            'slug' => ['required', 'string', 'max:120', 'alpha_dash', 'unique:games,slug'],
+            'cover_url' => ['nullable', 'url', 'max:2000'],
+        ]);
+
+        Game::create($data + ['is_active' => true]);
+
+        return back()->with('success', 'Игровая дисциплина добавлена.');
+    }
+
+    public function updateGame(Request $request, Game $game): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:100', Rule::unique('games', 'name')->ignore($game->id)],
+            'short_name' => ['nullable', 'string', 'max:30'],
+            'slug' => ['required', 'string', 'max:120', 'alpha_dash', Rule::unique('games', 'slug')->ignore($game->id)],
+            'cover_url' => ['nullable', 'url', 'max:2000'],
+        ]);
+
+        $game->update($data);
+
+        return back()->with('success', 'Дисциплина обновлена.');
+    }
+
+    public function toggleGame(Game $game): RedirectResponse
+    {
+        $game->update(['is_active' => ! $game->is_active]);
+
+        return back()->with('success', $game->is_active
+            ? 'Дисциплина снова доступна для новых турниров.'
+            : 'Дисциплина скрыта из выбора новых турниров. Существующие турниры сохранены.');
+    }
+
     public function updateRole(Request $request, User $user): RedirectResponse
     {
         abort_if($request->user()->id === $user->id, 422, 'Нельзя изменить собственную роль из этой панели.');
