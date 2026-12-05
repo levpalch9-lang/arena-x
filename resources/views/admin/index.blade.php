@@ -16,7 +16,7 @@
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:26px}.stat{padding:16px;background:var(--a-surface);border:1px solid var(--a-line);min-width:0}.stat small{display:block;color:var(--a-muted);font:8px 'DM Mono',monospace;letter-spacing:.1em}.stat strong{display:block;font-size:28px;letter-spacing:-.06em;margin-top:8px}.stat span{font-size:9px;color:var(--a-soft)}
 .section{margin:0 0 17px;border:1px solid var(--a-line);background:var(--a-surface);min-width:0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 17px;border-bottom:1px solid var(--a-line)}.section-head h2{margin:4px 0 0;font-size:14px;letter-spacing:-.03em}.section-head p{margin:0;color:var(--a-muted);font-size:10px}.section-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:12px 15px;border-bottom:1px solid var(--a-line)}.filters input,.filters select{height:34px;min-width:140px;padding:0 10px;border:1px solid #484940;background:#151612;color:var(--a-text);font:10px Manrope,sans-serif}.filters input[type=search]{min-width:220px}.filters button{height:34px;padding:0 12px;border:1px solid var(--a-accent);background:var(--a-accent);color:#17130f;font-size:10px;font-weight:800}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{padding:11px 14px;color:#85857c;border-bottom:1px solid var(--a-line);font:8px 'DM Mono',monospace;letter-spacing:.1em}td{padding:12px 14px;border-bottom:1px solid #292a25;font-size:10px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff04}.primary-text{font-size:11px;font-weight:800}.secondary{display:block;color:var(--a-muted);font-size:9px;margin-top:3px}.tag{display:inline-flex;padding:4px 7px;border:1px solid #654331;color:var(--a-soft);font:8px 'DM Mono',monospace;letter-spacing:.05em}.tag.neutral{border-color:#484940;color:#aaa99f}.tag.good{border-color:#42604b;color:#9fc4a5}.tag.bad{border-color:#70403b;color:#d9958d}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{padding:11px 14px;color:#85857c;border-bottom:1px solid var(--a-line);font:8px 'DM Mono',monospace;letter-spacing:.1em}td{padding:12px 14px;border-bottom:1px solid #292a25;font-size:10px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff04}.primary-text{font-size:11px;font-weight:800}.secondary{display:block;color:var(--a-muted);font-size:9px;margin-top:3px}.tag{display:inline-flex;padding:4px 7px;border:1px solid #654331;color:var(--a-soft);font:8px 'DM Mono',monospace;letter-spacing:.05em}.tag.neutral{border-color:#484940;color:#aaa99f}.tag.good{border-color:#654331;color:#df9271}.tag.bad{border-color:#70403b;color:#d9958d}
 .inline-form{display:flex;align-items:center;gap:5px}.inline-form select,.inline-form input{height:30px;max-width:150px;padding:0 7px;border:1px solid #484940;background:#151612;color:var(--a-text);font:9px Manrope,sans-serif}.mini-btn{height:30px;padding:0 9px;border:1px solid #55564e;background:transparent;color:var(--a-text);font-size:9px;cursor:pointer}.mini-btn.accent{background:var(--a-accent);border-color:var(--a-accent);color:#17130f;font-weight:800}.actions{display:flex;gap:5px;align-items:center}.empty{padding:22px 15px;color:var(--a-muted);font-size:11px}.pagination{padding:12px 15px;border-top:1px solid var(--a-line);font-size:10px;color:var(--a-muted)}.pagination nav{display:flex;justify-content:center;gap:7px}.pagination a,.pagination span{padding:5px 8px;border:1px solid var(--a-line)}
 .grid-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.role-select{min-width:115px!important}.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:13px}.quick-link{padding:12px;border:1px solid var(--a-line);font-size:10px;transition:border-color .2s}.quick-link:hover{border-color:var(--a-accent)}.quick-link b{display:block;color:var(--a-soft);font:8px 'DM Mono',monospace;margin-bottom:6px}
 @media(max-width:1050px){.stats{grid-template-columns:repeat(3,1fr)}.grid-two{grid-template-columns:1fr}}
@@ -30,22 +30,25 @@
 <a class="brand" href="/" aria-label="ARENA X — главная"><span class="brand-symbol">A<span>/</span>X</span><span class="brand-name">ARENA <i>X</i></span></a>
 <div class="side-label">CONTROL CENTER</div>
 <nav>
-<a class="side-link active" href="#overview"><span class="side-icon">▦</span>Обзор</a>
-<a class="side-link" href="#users"><span class="side-icon">◎</span>Пользователи</a>
-<a class="side-link" href="#tournaments"><span class="side-icon">⌁</span>Турниры</a>
-<a class="side-link" href="#registrations"><span class="side-icon">◇</span>Заявки</a>
-<a class="side-link" href="#matches"><span class="side-icon">▤</span>Матчи</a>
-<a class="side-link" href="#games"><span class="side-icon">◈</span>Дисциплины</a>
+<a class="side-link {{ $section === 'overview' ? 'active' : '' }}" href="{{ route('admin.index') }}"><span class="side-icon">▦</span>Обзор</a>
+<a class="side-link {{ $section === 'users' ? 'active' : '' }}" href="{{ route('admin.section', 'users') }}"><span class="side-icon">◎</span>Пользователи</a>
+<a class="side-link {{ $section === 'tournaments' ? 'active' : '' }}" href="{{ route('admin.section', 'tournaments') }}"><span class="side-icon">⌁</span>Турниры</a>
+<a class="side-link {{ $section === 'registrations' ? 'active' : '' }}" href="{{ route('admin.section', 'registrations') }}"><span class="side-icon">◇</span>Заявки</a>
+<a class="side-link {{ $section === 'matches' ? 'active' : '' }}" href="{{ route('admin.section', 'matches') }}"><span class="side-icon">▤</span>Матчи</a>
+<a class="side-link {{ $section === 'games' ? 'active' : '' }}" href="{{ route('admin.section', 'games') }}"><span class="side-icon">◈</span>Дисциплины</a>
 </nav>
 <div class="side-bottom"><a class="side-link" href="{{ route('dashboard') }}">Личный кабинет</a><a class="side-link" href="{{ route('home') }}">Открыть сайт ↗</a></div>
 </aside>
 <div class="main">
 <header class="topbar"><span>ARENA X / PLATFORM OPERATIONS</span><div class="top-right"><a href="{{ route('profile.edit') }}">Профиль</a><span>ADMIN · {{ auth()->user()->nickname }}</span><span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->nickname,0,1)) }}</span><form method="POST" action="{{ route('logout') }}">@csrf<button class="logout" type="submit">Выйти</button></form></div></header>
 <main class="content">
-<section class="page-head" id="overview"><div><div class="eyebrow">SYSTEM OVERVIEW / 01</div><h1>Центр управления</h1><p>Операционная панель всех процессов ARENA X.</p></div><div class="head-actions"><a class="btn" href="{{ route('tournaments.index') }}">Публичный каталог ↗</a><a class="btn primary" href="{{ route('organizer.tournaments.create') }}">+ Создать турнир</a></div></section>
+@php($pageTitles = ['overview' => ['SYSTEM OVERVIEW / 01', 'Центр управления', 'Операционная сводка платформы ARENA X.'], 'users' => ['ACCOUNTS / 02', 'Пользователи', 'Управление аккаунтами, ролями и доступом.'], 'tournaments' => ['COMPETITIONS / 03', 'Турниры', 'Публикация и контроль турнирной сетки.'], 'registrations' => ['APPLICATIONS / 04', 'Заявки участников', 'Проверка заявок и решения организаторов.'], 'matches' => ['MATCH OPERATIONS / 05', 'Матчи и результаты', 'Расписание, результаты и ход соревнований.'], 'games' => ['GAME CATALOGUE / 06', 'Игровые дисциплины', 'Каталог игр и изображения для турниров.']])
+@php($page = $pageTitles[$section])
+<section class="page-head"><div><div class="eyebrow">{{ $page[0] }}</div><h1>{{ $page[1] }}</h1><p>{{ $page[2] }}</p></div><div class="head-actions"><a class="btn" href="{{ route('tournaments.index') }}">Публичный каталог ↗</a><a class="btn primary" href="{{ route('organizer.tournaments.create') }}">+ Создать турнир</a></div></section>
 @if(session('success'))<div class="flash">{{ session('success') }}</div>@endif
 @if($errors->any())<div class="flash error">{{ $errors->first() }}</div>@endif
 
+@if($section === 'overview')
 <section class="stats">
 <div class="stat"><small>ПОЛЬЗОВАТЕЛИ</small><strong>{{ $usersCount }}</strong><span>{{ $playersCount }} игроков · {{ $captainsCount }} капитанов</span></div>
 <div class="stat"><small>ТУРНИРЫ</small><strong>{{ $tournamentsCount }}</strong><span>{{ $activeTournamentsCount }} активных · {{ $draftTournamentsCount }} черновиков</span></div>
@@ -53,18 +56,22 @@
 <div class="stat"><small>ЗАЯВКИ</small><strong>{{ $pendingCount }}</strong><span>{{ $acceptedCount }} одобрено · {{ $rejectedCount }} отклонено</span></div>
 <div class="stat"><small>МАТЧИ</small><strong>{{ $matchesCount }}</strong><span>{{ $upcomingMatchesCount }} запланировано · {{ $completedMatchesCount }} завершено</span></div>
 </section>
+@endif
 
+@if($section === 'users')
 <section class="section" id="users">
 <div class="section-head"><div><div class="section-code">01 / ACCOUNTS</div><h2>Пользователи и доступы</h2></div><p>{{ $usersCount }} аккаунтов в системе · {{ $adminsCount }} администраторов · {{ $organizersCount }} организаторов</p></div>
-<form class="filters" method="GET" action="{{ route('admin.index') }}"><input type="search" name="q" value="{{ $userSearch }}" placeholder="Имя, email или игровой ник"><button type="submit">Найти пользователя</button>@if($userSearch)<a class="btn" href="{{ route('admin.index') }}#users">Сбросить</a>@endif</form>
+<form class="filters" method="GET" action="{{ route('admin.index') }}"><input type="search" name="q" value="{{ $userSearch }}" placeholder="Имя, email или игровой ник"><button type="submit">Найти пользователя</button>@if($userSearch)<a class="btn" href="{{ route('admin.section', 'users') }}">Сбросить</a>@endif</form>
 <div class="table-wrap"><table><thead><tr><th>АККАУНТ</th><th>РОЛЬ</th><th>ЗАРЕГИСТРИРОВАН</th><th>СТАТУС</th><th>ИЗМЕНИТЬ РОЛЬ</th><th>ДОСТУП</th></tr></thead><tbody>
 @forelse($users as $user)<tr><td><span class="primary-text">{{ $user->nickname ?: $user->name }}</span><span class="secondary">{{ $user->name }} · {{ $user->email }}</span></td><td><span class="tag neutral">{{ ['player'=>'PLAYER','captain'=>'CAPTAIN','organizer'=>'ORGANIZER','admin'=>'ADMIN'][$user->role] ?? $user->role }}</span></td><td>{{ $user->created_at?->format('d.m.Y') ?? '—' }}</td><td><span class="tag {{ $user->is_suspended ? 'bad' : 'good' }}">{{ $user->is_suspended ? 'SUSPENDED' : 'ACTIVE' }}</span></td><td>@if($user->id !== auth()->id())<form class="inline-form" method="POST" action="{{ route('admin.users.role', $user) }}">@csrf @method('PATCH')<select class="role-select" name="role" aria-label="Роль пользователя">@foreach(['player'=>'Игрок','captain'=>'Капитан','organizer'=>'Организатор','admin'=>'Администратор'] as $role=>$label)<option value="{{ $role }}" @selected($user->role === $role)>{{ $label }}</option>@endforeach</select><button class="mini-btn accent" type="submit">Сохранить</button></form>@else<span class="secondary">Текущий аккаунт</span>@endif</td><td>@if($user->id !== auth()->id())<form method="POST" action="{{ route('admin.users.suspension',$user) }}">@csrf @method('PATCH')<button class="mini-btn {{ $user->is_suspended ? 'accent' : '' }}" type="submit">{{ $user->is_suspended ? 'Восстановить' : 'Заблокировать' }}</button></form>@else<span class="secondary">Защищён</span>@endif</td></tr>@empty<tr><td colspan="6" class="empty">Пользователи не найдены.</td></tr>@endforelse
 </tbody></table></div><div class="pagination">{{ $users->links() }}</div>
 </section>
+@endif
 
+@if($section === 'tournaments')
 <section class="section" id="tournaments">
 <div class="section-head"><div><div class="section-code">02 / COMPETITIONS</div><h2>Управление турнирами</h2></div><a class="btn primary" href="{{ route('organizer.tournaments.create') }}">+ Новый турнир</a></div>
-<form class="filters" method="GET" action="{{ route('admin.index') }}#tournaments"><input type="search" name="tq" value="{{ $tournamentSearch }}" placeholder="Название турнира"><select name="t_status"><option value="">Все статусы</option>@foreach(['draft'=>'Черновик','published'=>'Опубликован','registration_closed'=>'Регистрация закрыта','ongoing'=>'Идёт','completed'=>'Завершён'] as $value=>$label)<option value="{{ $value }}" @selected($tournamentStatus === $value)>{{ $label }}</option>@endforeach</select><button type="submit">Применить</button>@if($tournamentSearch || $tournamentStatus)<a class="btn" href="{{ route('admin.index') }}#tournaments">Сбросить</a>@endif</form>
+<form class="filters" method="GET" action="{{ route('admin.section', 'tournaments') }}"><input type="search" name="tq" value="{{ $tournamentSearch }}" placeholder="Название турнира"><select name="t_status"><option value="">Все статусы</option>@foreach(['draft'=>'Черновик','published'=>'Опубликован','registration_closed'=>'Регистрация закрыта','ongoing'=>'Идёт','completed'=>'Завершён'] as $value=>$label)<option value="{{ $value }}" @selected($tournamentStatus === $value)>{{ $label }}</option>@endforeach</select><button type="submit">Применить</button>@if($tournamentSearch || $tournamentStatus)<a class="btn" href="{{ route('admin.section', 'tournaments') }}">Сбросить</a>@endif</form>
 <div class="table-wrap"><table><thead><tr><th>ТУРНИР</th><th>ОРГАНИЗАТОР</th><th>ЗАЯВКИ</th><th>МАТЧИ</th><th>СТАТУС</th><th>УПРАВЛЕНИЕ</th></tr></thead><tbody>
 @forelse($tournaments as $tournament)
 <tr><td><a class="primary-text" href="{{ route('tournaments.show',$tournament) }}">{{ $tournament->title }}</a><span class="secondary">{{ $tournament->game->short_name ?? $tournament->game->name }} · {{ $tournament->format }}</span></td><td>{{ $tournament->organizer->nickname ?? $tournament->organizer->name ?? '—' }}</td><td>{{ $tournament->registrations_count }} / {{ $tournament->max_participants }}</td><td>{{ $tournament->matches_count }}</td><td><span class="tag">{{ ['draft'=>'DRAFT','published'=>'OPEN','registration_closed'=>'CLOSED','ongoing'=>'LIVE','completed'=>'DONE'][$tournament->status] ?? $tournament->status }}</span></td><td>
@@ -81,17 +88,21 @@
 @empty<tr><td colspan="6" class="empty">Турниры по заданным условиям не найдены.</td></tr>@endforelse
 </tbody></table></div><div class="pagination">{{ $tournaments->links() }}</div>
 </section>
+@endif
 
+@if($section === 'registrations')
 <section class="section" id="registrations">
 <div class="section-head"><div><div class="section-code">03 / APPLICATION REVIEW</div><h2>Заявки участников</h2><p>Заявки на модерации · полный реестр решений</p></div><p>{{ $pendingCount }} требуют решения</p></div>
-<form class="filters" method="GET" action="{{ route('admin.index') }}#registrations"><select name="r_status"><option value="">Все заявки</option>@foreach(['pending'=>'Ожидают','accepted'=>'Приняты','rejected'=>'Отклонены'] as $value=>$label)<option value="{{ $value }}" @selected($registrationStatus === $value)>{{ $label }}</option>@endforeach</select><button type="submit">Фильтровать</button>@if($registrationStatus)<a class="btn" href="{{ route('admin.index') }}#registrations">Сбросить</a>@endif</form>
+<form class="filters" method="GET" action="{{ route('admin.section', 'registrations') }}"><select name="r_status"><option value="">Все заявки</option>@foreach(['pending'=>'Ожидают','accepted'=>'Приняты','rejected'=>'Отклонены'] as $value=>$label)<option value="{{ $value }}" @selected($registrationStatus === $value)>{{ $label }}</option>@endforeach</select><button type="submit">Фильтровать</button>@if($registrationStatus)<a class="btn" href="{{ route('admin.section', 'registrations') }}">Сбросить</a>@endif</form>
 <div class="table-wrap"><table><thead><tr><th>УЧАСТНИК</th><th>ТУРНИР</th><th>ДАТА</th><th>СТАТУС</th><th>РЕШЕНИЕ</th></tr></thead><tbody>
 @forelse($registrations as $application)
 <tr><td><span class="primary-text">{{ $application->team->name ?? $application->user->nickname ?? $application->user->name ?? 'Участник' }}</span><span class="secondary">{{ $application->user->email ?? 'Командная заявка' }}</span></td><td>{{ $application->tournament->title }}</td><td>{{ $application->created_at?->format('d.m.Y H:i') }}</td><td><span class="tag {{ $application->status === 'accepted' ? 'good' : ($application->status === 'rejected' ? 'bad' : '') }}">{{ ['pending'=>'PENDING','accepted'=>'ACCEPTED','rejected'=>'REJECTED'][$application->status] ?? $application->status }}</span></td><td>@if($application->status === 'pending')<div class="actions"><form method="POST" action="{{ route('organizer.registrations.review',$application) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="accepted"><button class="mini-btn accent" type="submit">Принять</button></form><form method="POST" action="{{ route('organizer.registrations.review',$application) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="rejected"><button class="mini-btn" type="submit">Отклонить</button></form></div>@else<span class="secondary">Решение принято</span>@endif</td></tr>
 @empty<tr><td colspan="5" class="empty">Заявок по выбранному фильтру нет.</td></tr>@endforelse
 </tbody></table></div><div class="pagination">{{ $registrations->links() }}</div>
 </section>
+@endif
 
+@if($section === 'matches')
 <section class="section" id="matches">
 <div class="section-head"><div><div class="section-code">04 / MATCH OPERATIONS</div><h2>Матчи и результаты</h2></div><p>{{ $upcomingMatchesCount }} запланировано · {{ $completedMatchesCount }} завершено</p></div>
 <div class="table-wrap"><table><thead><tr><th>ПАРА</th><th>ТУРНИР / РАУНД</th><th>ДАТА / КАРТА</th><th>РЕЗУЛЬТАТ</th><th>СОСТОЯНИЕ</th><th>ДЕТАЛИ</th></tr></thead><tbody>
@@ -119,7 +130,9 @@
 @empty<tr><td colspan="6" class="empty">Матчи ещё не созданы.</td></tr>@endforelse
 </tbody></table></div><div class="pagination">{{ $matches->links() }}</div>
 </section>
+@endif
 
+@if($section === 'games')
 <section class="section" id="games">
 <div class="section-head"><div><div class="section-code">05 / GAME CATALOGUE</div><h2>Игровые дисциплины</h2></div><p>{{ $gamesCount }} дисциплин · активные доступны при создании турниров</p></div>
 <form class="filters" method="POST" action="{{ route('admin.games.store') }}">
@@ -153,7 +166,9 @@
 </tbody></table></div>
 <p style="padding:0 15px 13px;color:var(--a-muted);font-size:9px">Скрытие дисциплины не удаляет её турниры и результаты. Она перестаёт появляться только в форме создания новых турниров.</p>
 </section>
+@endif
 
+@if($section === 'overview')
 <section class="section">
 <div class="section-head"><div><div class="section-code">06 / PLATFORM</div><h2>Состояние платформы</h2></div><span class="tag good">OPERATING</span></div>
 <div class="quick-grid">
@@ -163,6 +178,7 @@
 <a class="quick-link" href="{{ route('home') }}"><b>04 / FRONTEND</b>Открыть главную</a>
 </div>
 </section>
+@endif
 </main>
 </div>
 </div>

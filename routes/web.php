@@ -78,6 +78,10 @@ Route::middleware(['auth', 'account.active'])->group(function (): void {
     Route::patch('/organizer/matches/{match}/score', [TournamentMatchController::class, 'updateScore'])->middleware('role:admin,organizer')->name('organizer.matches.score');
 
     Route::get('/admin', AdminController::class)->middleware('role:admin')->name('admin.index');
+    Route::get('/admin/{section}', AdminController::class)
+        ->where('section', 'overview|users|tournaments|registrations|matches|games')
+        ->middleware('role:admin')
+        ->name('admin.section');
     Route::patch('/admin/users/{user}/role', [AdminController::class, 'updateRole'])->middleware('role:admin')->name('admin.users.role');
     Route::patch('/admin/users/{user}/suspension', [AdminController::class, 'toggleSuspension'])->middleware('role:admin')->name('admin.users.suspension');
     Route::post('/admin/games', [AdminController::class, 'storeGame'])->middleware('role:admin')->name('admin.games.store');

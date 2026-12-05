@@ -15,8 +15,10 @@ use Illuminate\View\View;
 
 class AdminController extends Controller
 {
-    public function __invoke(Request $request): View
+    public function __invoke(Request $request, ?string $section = null): View
     {
+        $section = $section ?: 'overview';
+        abort_unless(in_array($section, ['overview', 'users', 'tournaments', 'registrations', 'matches', 'games'], true), 404);
         $search = trim((string) $request->query('q', ''));
         $tournamentSearch = trim((string) $request->query('tq', ''));
         $tournamentStatus = (string) $request->query('t_status', '');
@@ -62,6 +64,7 @@ class AdminController extends Controller
             ->withQueryString();
 
         return view('admin.index', [
+            'section' => $section,
             'usersCount' => User::count(),
             'playersCount' => User::where('role', 'player')->count(),
             'captainsCount' => User::where('role', 'captain')->count(),
