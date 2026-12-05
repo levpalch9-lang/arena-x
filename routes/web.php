@@ -79,4 +79,7 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('/admin', AdminController::class)->middleware('role:admin')->name('admin.index');
     Route::patch('/admin/users/{user}/role', [AdminController::class, 'updateRole'])->middleware('role:admin')->name('admin.users.role');
+    Route::post('/admin/games', [AdminController::class, 'storeGame'])->middleware('role:admin')->name('admin.games.store');
+    Route::patch('/admin/games/{game}', [AdminController::class, 'updateGame'])->middleware('role:admin')->name('admin.games.update');
+    Route::patch('/admin/games/{game}/toggle', [AdminController::class, 'toggleGame'])->middleware('role:admin')->name('admin.games.toggle');
 });
