@@ -79,6 +79,7 @@ class AdminController extends Controller
             'acceptedCount' => Registration::where('status', 'accepted')->count(),
             'rejectedCount' => Registration::where('status', 'rejected')->count(),
             'gamesCount' => Game::count(),
+            'games' => Game::query()->withCount('tournaments')->orderBy('name')->get(),
             'users' => $users,
             'userSearch' => $search,
             'tournaments' => $tournaments,
