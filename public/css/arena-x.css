@@ -226,3 +226,16 @@ body:has(.app) td{border-color:var(--ax-line)}
 @media(max-width:900px){body:has(.filters) .grid{grid-template-columns:1fr}body:has(.filters) .card{grid-template-columns:190px minmax(0,1fr)}}
 @media(max-width:700px){body:has(.filters) .intro{padding-top:45px}body:has(.filters) .card{grid-template-columns:112px minmax(0,1fr)}body:has(.filters) .art{min-height:145px}body:has(.tabs) .hero{padding:38px 23px 30px}body:has(.tabs) .layout{grid-template-columns:1fr}body:has(.tabs) .panel{padding:19px!important}}
 @media(prefers-reduced-motion:reduce){body:has(.filters) .card{animation:none}}
+
+
+/* Unified ARENA X identity and palette across public, player and admin screens. */
+:root{--ax-accent:#c9f15b;--ax-accent-light:#d9f58a;--ax-bg:#0b0d0f;--ax-bg-soft:#121619;--ax-panel:#151a1e;--ax-line:#293136;--ax-text:#f1f3f3;--ax-muted:#929da3}
+.brand{display:inline-flex!important;align-items:center!important;gap:12px!important;font-size:inherit!important;letter-spacing:normal!important;text-decoration:none!important}
+.brand-symbol{width:34px;height:34px;border:1px solid var(--ax-accent);display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:-.08em;color:var(--ax-accent);transform:rotate(-45deg);flex:0 0 34px}
+.brand-symbol span{color:var(--ax-text)}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:.17em;color:var(--ax-text)}
+.brand-name i{font-style:normal;color:var(--ax-accent)}
+body:has(.filters),body:has(.tabs),body:has(.panel form){--accent:var(--ax-accent)!important;--bg:var(--ax-bg)!important;--surface:var(--ax-bg-soft)!important;--line:var(--ax-line)!important;--text:var(--ax-text)!important;--muted:var(--ax-muted)!important}
+body:has(.filters) .art{background-image:linear-gradient(0deg,#121619 0%,transparent 75%),var(--tournament-cover,linear-gradient(135deg,#252b30,#111518))!important;background-position:center!important;background-size:cover!important;filter:none!important}
+body:has(.tabs) .hero:before{background-image:linear-gradient(90deg,#0b0e10f0 0%,#0b0e10c9 55%,#0b0e1060 100%),var(--tournament-cover,linear-gradient(135deg,#252b30,#111518))!important}
+@media(prefers-reduced-motion:reduce){.brand-symbol{transform:none}}

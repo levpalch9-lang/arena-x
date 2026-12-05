@@ -27,7 +27,7 @@
 <body>
 <div class="admin">
 <aside class="sidebar">
-<a class="brand" href="{{ route('home') }}"><span class="mark"><span>AX</span></span>ARENA <em>X</em></a>
+<a class="brand" href="/" aria-label="ARENA X — главная"><span class="brand-symbol">A<span>/</span>X</span><span class="brand-name">ARENA <i>X</i></span></a>
 <div class="side-label">CONTROL CENTER</div>
 <nav>
 <a class="side-link active" href="#overview"><span class="side-icon">▦</span>Обзор</a>
