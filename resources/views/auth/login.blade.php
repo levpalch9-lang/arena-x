@@ -6,7 +6,8 @@
 /* ARENA-X-MOTION-POLISH */
 
 body{background-image:linear-gradient(120deg,#101114f2,#101114d9),url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=80");background-size:cover;background-position:center}.panel{box-shadow:0 24px 70px #0008;background:#14191c;animation:formIn .55s both;border-radius:4px}.brand{display:inline-block;transition:transform .2s}.brand:hover{transform:translateY(-2px)}button{transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 10px 28px #d8ff4533}.bottom a:hover{text-decoration:underline}@keyframes formIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body><main class="panel"><a class="brand" href="/">ARENA <span>X</span></a><h1>С возвращением</h1><p class="muted">Войди, чтобы продолжить участие в турнирах.</p>
+</style>    <link rel="stylesheet" href="{{ asset('css/arena-x.css') }}">
+</head><body><main class="panel"><a class="brand" href="/">ARENA <span>X</span></a><h1>С возвращением</h1><p class="muted">Войди, чтобы продолжить участие в турнирах.</p>
 @if($errors->any())<div class="error">{{ $errors->first() }}</div>@endif
 <form method="POST" action="{{ route('login.store') }}">@csrf
 <label for="email">Email</label><input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required>
