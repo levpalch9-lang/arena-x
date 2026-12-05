@@ -56,6 +56,14 @@ class AuthController extends Controller
             return back()->withErrors(['email' => 'Неверный email или пароль.'])->onlyInput('email');
         }
 
+        if (Auth::user()->is_suspended) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return back()->withErrors(['email' => 'Доступ к аккаунту временно ограничен. Обратитесь к администрации ARENA X.'])->onlyInput('email');
+        }
+
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard'));
