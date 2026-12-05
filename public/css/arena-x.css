@@ -187,3 +187,42 @@ footer{border-color:#34352f!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+
+/* Page-specific composition: catalog, competition detail and control center */
+body:has(.filters) .shell{max-width:1280px}
+body:has(.filters) .intro{padding-top:76px;padding-bottom:38px}
+body:has(.filters) .intro h1{font-size:clamp(42px,5vw,62px);letter-spacing:-.075em}
+body:has(.filters) .filters{padding:14px;background:#191a16!important;border:1px solid var(--ax-line)!important;gap:9px}
+body:has(.filters) .filters input,body:has(.filters) .filters select{height:46px;padding:0 13px}
+body:has(.filters) .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--ax-line)}
+body:has(.filters) .card{display:grid;grid-template-columns:220px minmax(0,1fr);background:transparent!important;border:0!important;border-bottom:1px solid var(--ax-line)!important;animation:catalogIn .55s both}
+body:has(.filters) .card:hover{transform:none!important;background:#ffffff04!important;box-shadow:none!important}
+body:has(.filters) .art{height:100%;min-height:180px;filter:grayscale(.72) sepia(.12)}
+body:has(.filters) .card-body{padding:19px 18px}
+body:has(.filters) .card h2{font-size:18px}
+body:has(.filters) .desc{min-height:0}
+body:has(.filters) .facts{flex-wrap:wrap;justify-content:flex-start;gap:12px}
+body:has(.filters) .empty{border:1px dashed var(--ax-line);background:#191a16}
+body:has(.tabs) .shell{max-width:1180px}
+body:has(.tabs) .hero{border-radius:2px!important;padding:58px 42px 45px;margin:34px 0 24px}
+body:has(.tabs) .hero:before{filter:grayscale(.8) sepia(.12)}
+body:has(.tabs) .tabs{gap:28px}
+body:has(.tabs) .layout{grid-template-columns:minmax(0,1.35fr) minmax(280px,.75fr);gap:20px}
+body:has(.tabs) .panel{padding:25px!important;margin-bottom:15px}
+body:has(.tabs) .details{gap:19px}
+body:has(.tabs) .details>div{padding-bottom:10px;border-bottom:1px solid var(--ax-line)}
+body:has(.tabs) .match{border-color:var(--ax-line)}
+body:has(.tabs) .match:hover{padding-left:10px}
+body:has(.app) .sidebar{background:#151612!important}
+body:has(.app) .side-link{border-radius:2px!important}
+body:has(.app) .side-link.active,body:has(.app) .side-link:hover{background:#211b17!important;border-color:#654331!important;color:#df9271!important}
+body:has(.app) .stat{min-height:118px}
+body:has(.app) .stat strong{font-size:30px}
+body:has(.app) .panel-head{border-color:var(--ax-line)}
+body:has(.app) th{color:#a7a69c}
+body:has(.app) td{border-color:var(--ax-line)}
+@keyframes catalogIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:900px){body:has(.filters) .grid{grid-template-columns:1fr}body:has(.filters) .card{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:700px){body:has(.filters) .intro{padding-top:45px}body:has(.filters) .card{grid-template-columns:112px minmax(0,1fr)}body:has(.filters) .art{min-height:145px}body:has(.tabs) .hero{padding:38px 23px 30px}body:has(.tabs) .layout{grid-template-columns:1fr}body:has(.tabs) .panel{padding:19px!important}}
+@media(prefers-reduced-motion:reduce){body:has(.filters) .card{animation:none}}
