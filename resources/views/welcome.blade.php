@@ -34,6 +34,7 @@
         @media(max-width:650px){.wrap{width:calc(100% - 34px)}.topbar{height:68px}.nav{display:none}.brand{font-size:16px}.brand-mark{width:25px;height:25px}.nav-actions .btn{min-height:37px;padding:0 10px;font-size:10px}.hero{padding:42px 0 48px;min-height:auto}h1{font-size:43px}.hero-meta{gap:18px;margin-top:32px}.metric strong{font-size:19px}.hero-art{height:290px}.art-caption h2{font-size:24px}.section{padding:40px 0 48px}.section-head{align-items:start;flex-direction:column;gap:8px}.section-head h2{font-size:23px}.game-row,.tournament-grid,.steps{grid-template-columns:1fr}.t-card:last-child:nth-child(odd){display:block}.t-cover{height:160px}.match{grid-template-columns:78px 1fr;gap:12px}.match-state{grid-column:2}.match-name{font-size:12px}footer{display:block}footer span{display:block;margin-top:6px}}
         @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
     </style>
+    <link rel="stylesheet" href="{{ asset('css/arena-x.css') }}">
 </head>
 <body>
 <div class="wrap">
