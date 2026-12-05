@@ -47,6 +47,12 @@ class AdminController extends Controller
             ->paginate(10, ['*'], 'tournaments_page')
             ->withQueryString();
 
+        $matches = TournamentMatch::query()
+            ->with(['tournament', 'teamA', 'teamB', 'winner'])
+            ->latest('scheduled_at')
+            ->paginate(12, ['*'], 'matches_page')
+            ->withQueryString();
+
         $registrations = Registration::query()
             ->with(['tournament.game', 'team', 'user'])
             ->when(in_array($registrationStatus, ['pending', 'accepted', 'rejected'], true),
@@ -79,6 +85,7 @@ class AdminController extends Controller
             'tournamentSearch' => $tournamentSearch,
             'tournamentStatus' => $tournamentStatus,
             'registrations' => $registrations,
+            'matches' => $matches,
             'registrationStatus' => $registrationStatus,
         ]);
     }
