@@ -26,6 +26,7 @@ class TournamentManagementController extends Controller
             'title' => ['required', 'string', 'min:3', 'max:160'],
             'game_id' => ['required', 'integer', Rule::exists('games', 'id')],
             'description' => ['nullable', 'string', 'max:3000'],
+            'cover_url' => ['nullable', 'url', 'max:2048'],
             'rules' => ['nullable', 'string', 'max:5000'],
             'format' => ['required', Rule::in(['single_elimination', 'double_elimination', 'round_robin', 'swiss'])],
             'participant_type' => ['required', Rule::in(['team', 'individual'])],

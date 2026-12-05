@@ -25,6 +25,7 @@
         </nav>
         <div class="top-actions">
             @auth
+                <a class="button button-outline" href="{{ route('profile.edit') }}">Мой профиль</a>
                 @if(auth()->user()->isAdmin())
                     <a class="button button-outline" href="{{ route('admin.index') }}">Администрирование</a>
                 @else
@@ -91,7 +92,8 @@
             <div class="tournament-list">
                 @forelse($featuredTournaments as $tournament)
                     <a class="tournament-row" href="{{ route('tournaments.show', $tournament) }}">
-                        <div class="tournament-art tournament-art-{{ $loop->iteration }}">
+                        <div class="tournament-art">
+                            <img src="{{ $tournament->cover_url ?: $tournament->game->cover_url }}" alt="Обложка турнира {{ $tournament->title }}" loading="lazy" decoding="async">
                             <span>{{ $tournament->game->short_name ?? $tournament->game->name }}</span>
                         </div>
                         <div class="tournament-info">
