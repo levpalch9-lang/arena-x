@@ -331,3 +331,8 @@ body:has(form[action$="/register"]) .bottom a{color:#df9271!important}
  body:has(form[action$="/login"]) .panel,body:has(form[action$="/register"]) .panel{padding:22px 18px!important}
  body:has(form[action$="/login"]) h1,body:has(form[action$="/register"]) h1{font-size:32px!important}
 }
+
+
+/* ARENA X final copper-only status and consistent auth controls */
+:root{--ax-accent:#c66b48;--ax-accent-light:#df9271}
+.tag.good{border-color:#654331!important;color:#df9271!important;background:#211b17!important}
