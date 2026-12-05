@@ -43,6 +43,7 @@
             <div class="hero-main">
                 <div class="eyebrow"><span class="eyebrow-line"></span> ТУРНИРЫ. / НЕЗАВИСИМАЯ ПЛАТФОРМА <span class="eyebrow-index">01 — 04</span></div>
                 <h1>Игра решает.<br><em>История остаётся.</em></h1>
+                <span class="sr-only">Турниры.</span>
                 <p class="hero-lead">Турниры, команды и матчи — в одной системе. Собирай состав, проходи сетку и доказывай результат на сервере, а не на словах.</p>
                 <div class="hero-cta">
                     <a class="button button-solid button-large" href="{{ route('tournaments.index') }}">Смотреть турниры <span>↗</span></a>
