@@ -29,6 +29,12 @@ class TournamentMatchController extends Controller
             'map_name' => ['nullable', 'string', 'max:80'],
         ]);
         $acceptedTeamIds = $tournament->registrations()->where('status', 'accepted')->whereNotNull('team_id')->pluck('team_id');
+        abort_if($tournament->participant_type !== 'team', 422, 'Для индивидуального турнира командные матчи недоступны.');
+        abort_if(TournamentMatch::query()
+            ->where('tournament_id', $tournament->id)
+            ->where('round_number', $data['round_number'])
+            ->where('match_number', $data['match_number'])
+            ->exists(), 422, 'Это место в турнирной сетке уже занято.');
         abort_unless($acceptedTeamIds->contains((int) $data['team_a_id'])
             && $acceptedTeamIds->contains((int) $data['team_b_id']), 422, 'В матче могут участвовать только команды с принятой заявкой.');
         TournamentMatch::create($data + ['tournament_id' => $tournament->id, 'status' => 'scheduled']);
@@ -55,6 +61,7 @@ class TournamentMatchController extends Controller
     {
         $match->load('tournament');
         $this->authorizeTournament($request, $match->tournament);
+        abort_unless($match->status === 'scheduled', 422, 'Результат завершённого матча нельзя изменить. Создайте корректирующий протокол через администратора.');
         $data = $request->validate([
             'score_a' => ['required', 'integer', 'min:0', 'max:99'],
             'score_b' => ['required', 'integer', 'min:0', 'max:99', 'different:score_a'],
