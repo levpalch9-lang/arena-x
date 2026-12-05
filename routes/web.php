@@ -54,7 +54,7 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register')->name('register.store');
 });
 
-Route::middleware('auth')->group(function (): void {
+Route::middleware(['auth', 'account.active'])->group(function (): void {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -79,6 +79,7 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('/admin', AdminController::class)->middleware('role:admin')->name('admin.index');
     Route::patch('/admin/users/{user}/role', [AdminController::class, 'updateRole'])->middleware('role:admin')->name('admin.users.role');
+    Route::patch('/admin/users/{user}/suspension', [AdminController::class, 'toggleSuspension'])->middleware('role:admin')->name('admin.users.suspension');
     Route::post('/admin/games', [AdminController::class, 'storeGame'])->middleware('role:admin')->name('admin.games.store');
     Route::patch('/admin/games/{game}', [AdminController::class, 'updateGame'])->middleware('role:admin')->name('admin.games.update');
     Route::patch('/admin/games/{game}/toggle', [AdminController::class, 'toggleGame'])->middleware('role:admin')->name('admin.games.toggle');
