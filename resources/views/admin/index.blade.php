@@ -95,7 +95,26 @@
 <div class="section-head"><div><div class="section-code">04 / MATCH OPERATIONS</div><h2>Матчи и результаты</h2></div><p>{{ $upcomingMatchesCount }} запланировано · {{ $completedMatchesCount }} завершено</p></div>
 <div class="table-wrap"><table><thead><tr><th>ПАРА</th><th>ТУРНИР / РАУНД</th><th>ДАТА / КАРТА</th><th>РЕЗУЛЬТАТ</th><th>СОСТОЯНИЕ</th><th>ДЕТАЛИ</th></tr></thead><tbody>
 @forelse($matches as $match)
-<tr><td><span class="primary-text">{{ $match->teamA->name ?? 'TBD' }} <span style="color:var(--a-soft)">VS</span> {{ $match->teamB->name ?? 'TBD' }}</span></td><td>{{ $match->tournament->title }}<span class="secondary">Раунд {{ $match->round_number }} · Матч {{ $match->match_number }}</span></td><td>{{ $match->scheduled_at?->format('d.m.Y H:i') ?? 'Не назначено' }}<span class="secondary">{{ $match->map_name ?: 'Карта не указана' }}</span></td><td>{{ $match->score_a !== null ? $match->score_a.' : '.$match->score_b : '—' }}<span class="secondary">{{ $match->winner->name ?? '' }}</span></td><td><span class="tag {{ $match->status === 'completed' ? 'good' : '' }}">{{ strtoupper($match->status) }}</span></td><td><a class="btn" href="{{ route('tournaments.show',$match->tournament) }}">Открыть турнир ↗</a></td></tr>
+<tr><td><span class="primary-text">{{ $match->teamA->name ?? 'TBD' }} <span style="color:var(--a-soft)">VS</span> {{ $match->teamB->name ?? 'TBD' }}</span></td><td>{{ $match->tournament->title }}<span class="secondary">Раунд {{ $match->round_number }} · Матч {{ $match->match_number }}</span></td><td>{{ $match->scheduled_at?->format('d.m.Y H:i') ?? 'Не назначено' }}<span class="secondary">{{ $match->map_name ?: 'Карта не указана' }}</span></td><td>{{ $match->score_a !== null ? $match->score_a.' : '.$match->score_b : '—' }}<span class="secondary">{{ $match->winner->name ?? '' }}</span></td><td><span class="tag {{ $match->status === 'completed' ? 'good' : '' }}">{{ strtoupper($match->status) }}</span></td><td><details><summary style="cursor:pointer;color:var(--a-soft);font-size:10px">Управлять</summary>
+<div style="position:absolute;z-index:5;right:28px;width:min(430px,82vw);padding:14px;background:#20211c;border:1px solid var(--a-line);box-shadow:0 16px 40px #0009;white-space:normal">
+<a class="btn" href="{{ route('tournaments.show',$match->tournament) }}">Страница турнира ↗</a>
+@if($match->status === 'scheduled')
+<form method="POST" action="{{ route('organizer.matches.schedule',$match) }}" style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px">
+@csrf @method('PATCH')
+<label style="font-size:9px;color:var(--a-muted)">Дата и время<input type="datetime-local" name="scheduled_at" value="{{ $match->scheduled_at?->format('Y-m-d\TH:i') }}" style="display:block;width:100%;margin-top:4px;padding:7px;background:#151612;color:var(--a-text);border:1px solid var(--a-line)"></label>
+<label style="font-size:9px;color:var(--a-muted)">Карта<input name="map_name" value="{{ $match->map_name }}" placeholder="Mirage" style="display:block;width:100%;margin-top:4px;padding:7px;background:#151612;color:var(--a-text);border:1px solid var(--a-line)"></label>
+<button class="mini-btn accent" type="submit" style="grid-column:1/-1">Сохранить расписание</button>
+</form>
+@if($match->team_a_id && $match->team_b_id)
+<form method="POST" action="{{ route('organizer.matches.score',$match) }}" style="display:flex;align-items:end;gap:7px;margin-top:10px">
+@csrf @method('PATCH')
+<label style="font-size:9px;color:var(--a-muted)">Счёт A<input type="number" min="0" max="99" name="score_a" required style="display:block;width:65px;margin-top:4px;padding:7px;background:#151612;color:var(--a-text);border:1px solid var(--a-line)"></label>
+<label style="font-size:9px;color:var(--a-muted)">Счёт B<input type="number" min="0" max="99" name="score_b" required style="display:block;width:65px;margin-top:4px;padding:7px;background:#151612;color:var(--a-text);border:1px solid var(--a-line)"></label>
+<button class="mini-btn accent" type="submit">Зафиксировать результат</button>
+</form>
+@endif
+@else<span class="secondary">Матч завершён. Результат зафиксирован.</span>@endif
+</div></details></td></tr>
 @empty<tr><td colspan="6" class="empty">Матчи ещё не созданы.</td></tr>@endforelse
 </tbody></table></div><div class="pagination">{{ $matches->links() }}</div>
 </section>
