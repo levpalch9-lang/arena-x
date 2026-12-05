@@ -82,7 +82,7 @@
 </section>
 
 <section class="section" id="registrations">
-<div class="section-head"><div><div class="section-code">03 / APPLICATION REVIEW</div><h2>Заявки участников</h2></div><p>{{ $pendingCount }} требуют решения</p></div>
+<div class="section-head"><div><div class="section-code">03 / APPLICATION REVIEW</div><h2>Заявки участников</h2><p>Заявки на модерации · полный реестр решений</p></div><p>{{ $pendingCount }} требуют решения</p></div>
 <form class="filters" method="GET" action="{{ route('admin.index') }}#registrations"><select name="r_status"><option value="">Все заявки</option>@foreach(['pending'=>'Ожидают','accepted'=>'Приняты','rejected'=>'Отклонены'] as $value=>$label)<option value="{{ $value }}" @selected($registrationStatus === $value)>{{ $label }}</option>@endforeach</select><button type="submit">Фильтровать</button>@if($registrationStatus)<a class="btn" href="{{ route('admin.index') }}#registrations">Сбросить</a>@endif</form>
 <div class="table-wrap"><table><thead><tr><th>УЧАСТНИК</th><th>ТУРНИР</th><th>ДАТА</th><th>СТАТУС</th><th>РЕШЕНИЕ</th></tr></thead><tbody>
 @forelse($registrations as $application)
