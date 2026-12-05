@@ -239,3 +239,95 @@ body:has(.filters),body:has(.tabs),body:has(.panel form){--accent:var(--ax-accen
 body:has(.filters) .art{background-image:linear-gradient(0deg,#121619 0%,transparent 75%),var(--tournament-cover,linear-gradient(135deg,#252b30,#111518))!important;background-position:center!important;background-size:cover!important;filter:none!important}
 body:has(.tabs) .hero:before{background-image:linear-gradient(90deg,#0b0e10f0 0%,#0b0e10c9 55%,#0b0e1060 100%),var(--tournament-cover,linear-gradient(135deg,#252b30,#111518))!important}
 @media(prefers-reduced-motion:reduce){.brand-symbol{transform:none}}
+
+
+/* ── FINAL DESIGN CONSISTENCY PASS: copper / graphite only ── */
+:root{
+ --accent:#c66b48!important;--ax-accent:#c66b48!important;
+ --ax-accent-light:#df9271!important;--text:#e9e7df!important;
+ --muted:#99988f!important;--bg:#111210!important;
+ --panel:#191a16!important;--line:#34352f!important;
+ color-scheme:dark;
+}
+html,body{background-color:#111210!important;color:#e9e7df!important}
+body{background-image:none!important}
+.brand{display:inline-flex!important;align-items:center!important;gap:12px!important;white-space:nowrap!important;color:#e9e7df!important}
+.brand .brand-symbol{
+ width:38px!important;height:38px!important;min-width:38px!important;
+ display:grid!important;place-items:center!important;
+ border:1px solid #c66b48!important;color:#c66b48!important;
+ background:transparent!important;transform:rotate(-45deg)!important;
+ font-size:11px!important;line-height:1!important;letter-spacing:-.08em!important;
+}
+.brand .brand-symbol span{color:#df9271!important}
+.brand .brand-name{display:inline-block!important;color:#e9e7df!important;font-size:16px!important;font-weight:800!important;letter-spacing:.17em!important}
+.brand .brand-name i{color:#df9271!important;font-style:normal!important}
+.brand em,.brand-mark{color:#df9271!important;border-color:#c66b48!important}
+:where(.eyebrow,.kicker,.section-index,.art-label,.open,.status,.state,.role,.success,.side-icon){color:#df9271!important}
+:where(.success,.notice){border-color:#654331!important;color:#e9c2ad!important;background:#211b17!important}
+:where(button,.btn,.button,.save,.action.accept){
+ background:#c66b48!important;border-color:#c66b48!important;color:#17130f!important;
+ box-shadow:none!important;border-radius:2px!important;
+}
+:where(button,.btn,.button,.save,.action.accept):hover{
+ background:#df9271!important;border-color:#df9271!important;
+ box-shadow:0 8px 22px #c66b4822!important;
+}
+:where(.logout,.btn-ghost,.button-outline,.button-text,.action){
+ background:transparent!important;color:#e9e7df!important;border-color:#55564e!important;
+}
+:where(input,select,textarea){
+ background:#151612!important;color:#e9e7df!important;border-color:#484940!important;
+ border-radius:2px!important;
+}
+:where(input,select,textarea):focus{border-color:#c66b48!important;outline:none!important;box-shadow:0 0 0 2px #c66b4822!important}
+:where(.panel,.card,.block,.stat,.stat-card,.team-card,.widget,.filters,.tile,.step){
+ background:#191a16!important;border-color:#34352f!important;border-radius:2px!important;box-shadow:none!important;
+}
+:where(.panel,.card,.block,.stat,.team-card):hover{border-color:#6a5144!important;box-shadow:0 12px 30px #0003!important}
+:where(.role,.avatar){background:#211b17!important;border-color:#654331!important;color:#df9271!important}
+:where(.sidebar){background:#151612!important;border-color:#34352f!important}
+:where(.side-link.active,.side-link:hover){background:#211b17!important;border-color:#654331!important;color:#df9271!important}
+:where(.pagination a,.pagination span){border-color:#34352f!important;border-radius:2px!important}
+:where(.item,.match,.member,.row,.tournament-line){border-color:#34352f!important}
+:where(.item:hover,.match:hover,.member:hover,.row:hover){background:#ffffff04!important}
+:where(.error){color:#e99a91!important}
+:where(.notice){background:#211b17!important;border-color:#654331!important;color:#e9c2ad!important}
+
+/* Login and registration: prevent the global hero heading scale from leaking in. */
+body:has(form[action$="/login"]),body:has(form[action$="/register"]){
+ min-height:100vh!important;display:grid!important;place-items:center!important;
+ padding:32px 20px!important;background:#111210!important;
+}
+body:has(form[action$="/login"]) .panel,
+body:has(form[action$="/register"]) .panel{
+ width:min(100%,560px)!important;max-width:560px!important;
+ padding:clamp(24px,4vw,42px)!important;margin:0 auto!important;
+ background:#191a16!important;border:1px solid #654331!important;
+ border-radius:3px!important;box-shadow:0 24px 70px #0006!important;
+}
+body:has(form[action$="/login"]) h1,
+body:has(form[action$="/register"]) h1{
+ display:block!important;width:100%!important;max-width:100%!important;
+ margin:30px 0 8px!important;font-size:clamp(30px,4vw,42px)!important;
+ line-height:1.12!important;letter-spacing:-.055em!important;
+ font-weight:800!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+body:has(form[action$="/login"]) .panel>p,
+body:has(form[action$="/register"]) .panel>p{font-size:14px!important;color:#99988f!important}
+body:has(form[action$="/login"]) label,
+body:has(form[action$="/register"]) label{color:#e9e7df!important}
+body:has(form[action$="/login"]) input:not([type="checkbox"]),
+body:has(form[action$="/register"]) input:not([type="checkbox"]){
+ width:100%!important;min-height:48px!important;padding:12px 14px!important;
+ background:#151612!important;border:1px solid #484940!important;
+}
+body:has(form[action$="/login"]) button,
+body:has(form[action$="/register"]) button{width:100%!important;min-height:52px!important;margin-top:24px!important}
+body:has(form[action$="/login"]) .bottom a,
+body:has(form[action$="/register"]) .bottom a{color:#df9271!important}
+@media(max-width:600px){
+ body:has(form[action$="/login"]),body:has(form[action$="/register"]){padding:18px 14px!important}
+ body:has(form[action$="/login"]) .panel,body:has(form[action$="/register"]) .panel{padding:22px 18px!important}
+ body:has(form[action$="/login"]) h1,body:has(form[action$="/register"]) h1{font-size:32px!important}
+}
