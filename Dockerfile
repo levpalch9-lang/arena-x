@@ -9,7 +9,7 @@ RUN npm install --no-audit --no-fund && npm run build
 # Laravel runtime
 FROM php:8.3-apache
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libpq-dev libzip-dev libicu-dev libxml2-dev unzip \
+    libpq-dev libzip-dev libicu-dev libxml2-dev libonig-dev unzip \
     && docker-php-ext-install pdo_pgsql mbstring bcmath intl zip opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
