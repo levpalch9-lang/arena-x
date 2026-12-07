@@ -5,7 +5,6 @@
 <title>Control Center — ARENA X</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/arena-x.css') }}">
 <style>
 :root{--a-bg:#111210;--a-surface:#191a16;--a-surface2:#20211c;--a-line:#34352f;--a-text:#e9e7df;--a-muted:#99988f;--a-accent:#c66b48;--a-soft:#df9271}
 *{box-sizing:border-box}body{margin:0;background:var(--a-bg);color:var(--a-text);font:13px/1.55 Manrope,Arial,sans-serif}.admin{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}a{color:inherit;text-decoration:none}
@@ -23,6 +22,7 @@
 @media(max-width:720px){.admin{display:block}.sidebar{position:relative;height:auto;padding:14px 15px;border-right:0;border-bottom:1px solid var(--a-line)}.brand{padding-bottom:12px;border:0}.side-label,.side-bottom{display:none}.sidebar nav{display:flex;overflow-x:auto;gap:4px;padding-top:7px}.side-link{white-space:nowrap;padding:8px}.main{padding:0 14px 35px}.topbar{height:54px}.top-right>span,.top-right>a{display:none}.page-head{padding:25px 0 17px;align-items:flex-start;flex-direction:column}.page-head h1{font-size:29px}.stats{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:23px}.section-head{align-items:flex-start;flex-direction:column}.filters input[type=search]{min-width:0;flex:1}.filters input,.filters select{flex:1;min-width:0}.inline-form{flex-wrap:wrap}.inline-form select{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="{{ asset('css/arena-x.css') }}">
 </head>
 <body>
 <div class="admin">
@@ -61,7 +61,7 @@
 @if($section === 'users')
 <section class="section" id="users">
 <div class="section-head"><div><div class="section-code">01 / ACCOUNTS</div><h2>Пользователи и доступы</h2></div><p>{{ $usersCount }} аккаунтов в системе · {{ $adminsCount }} администраторов · {{ $organizersCount }} организаторов</p></div>
-<form class="filters" method="GET" action="{{ route('admin.index') }}"><input type="search" name="q" value="{{ $userSearch }}" placeholder="Имя, email или игровой ник"><button type="submit">Найти пользователя</button>@if($userSearch)<a class="btn" href="{{ route('admin.section', 'users') }}">Сбросить</a>@endif</form>
+<form class="filters" method="GET" action="{{ route('admin.section', 'users') }}"><input type="search" name="q" value="{{ $userSearch }}" placeholder="Имя, email или игровой ник"><button type="submit">Найти пользователя</button>@if($userSearch)<a class="btn" href="{{ route('admin.section', 'users') }}">Сбросить</a>@endif</form>
 <div class="table-wrap"><table><thead><tr><th>АККАУНТ</th><th>РОЛЬ</th><th>ЗАРЕГИСТРИРОВАН</th><th>СТАТУС</th><th>ИЗМЕНИТЬ РОЛЬ</th><th>ДОСТУП</th></tr></thead><tbody>
 @forelse($users as $user)<tr><td><span class="primary-text">{{ $user->nickname ?: $user->name }}</span><span class="secondary">{{ $user->name }} · {{ $user->email }}</span></td><td><span class="tag neutral">{{ ['player'=>'PLAYER','captain'=>'CAPTAIN','organizer'=>'ORGANIZER','admin'=>'ADMIN'][$user->role] ?? $user->role }}</span></td><td>{{ $user->created_at?->format('d.m.Y') ?? '—' }}</td><td><span class="tag {{ $user->is_suspended ? 'bad' : 'good' }}">{{ $user->is_suspended ? 'SUSPENDED' : 'ACTIVE' }}</span></td><td>@if($user->id !== auth()->id())<form class="inline-form" method="POST" action="{{ route('admin.users.role', $user) }}">@csrf @method('PATCH')<select class="role-select" name="role" aria-label="Роль пользователя">@foreach(['player'=>'Игрок','captain'=>'Капитан','organizer'=>'Организатор','admin'=>'Администратор'] as $role=>$label)<option value="{{ $role }}" @selected($user->role === $role)>{{ $label }}</option>@endforeach</select><button class="mini-btn accent" type="submit">Сохранить</button></form>@else<span class="secondary">Текущий аккаунт</span>@endif</td><td>@if($user->id !== auth()->id())<form method="POST" action="{{ route('admin.users.suspension',$user) }}">@csrf @method('PATCH')<button class="mini-btn {{ $user->is_suspended ? 'accent' : '' }}" type="submit">{{ $user->is_suspended ? 'Восстановить' : 'Заблокировать' }}</button></form>@else<span class="secondary">Защищён</span>@endif</td></tr>@empty<tr><td colspan="6" class="empty">Пользователи не найдены.</td></tr>@endforelse
 </tbody></table></div><div class="pagination">{{ $users->links() }}</div>
