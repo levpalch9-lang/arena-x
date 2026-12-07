@@ -450,3 +450,21 @@ body.auth-login .bottom a,body.auth-register .bottom a{color:#fff!important;text
 @media(max-width:720px){.admin{display:block!important}.sidebar{position:relative!important;height:auto!important}.sidebar nav{display:flex!important;overflow-x:auto!important}.main{padding:0 14px 36px!important}}
 @media(max-width:600px){body.auth-login,body.auth-register{padding:14px!important}body.auth-login .panel,body.auth-register .panel{padding:24px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Final polish: keep motion intentional and all pages visually consistent */
+.card,.stat,.block,.intro,.hero-main,.hero-visual,.panel,.admin .page-head,.admin .section{
+ animation:none!important;
+}
+.card,.stat,.block,.quick-link,.button,.btn,.side-link,.art img,.visual-image{
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,opacity .18s ease!important;
+}
+.card:hover{transform:translateY(-2px)!important}
+.button:hover,.btn:hover{transform:translateY(-1px)!important}
+.visual-image{transform:scale(1.01)!important}
+.hero-visual:hover .visual-image{transform:scale(1.035)!important}
+.notice,.success{border-color:#48515c!important;color:#e6e9ed!important;background:#15191f!important}
+.role{border-color:#48515c!important;color:#e6e9ed!important}
+.admin .side-link.active{background:#1b2027!important;border-color:#626d79!important}
+.admin .btn.primary,.admin .mini-btn.accent{background:#eceef1!important;color:#090a0c!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
