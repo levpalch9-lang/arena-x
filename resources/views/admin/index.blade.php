@@ -37,7 +37,7 @@
 <a class="side-link {{ $section === 'matches' ? 'active' : '' }}" href="{{ route('admin.section', 'matches') }}"><span class="side-icon">▤</span>Матчи</a>
 <a class="side-link {{ $section === 'games' ? 'active' : '' }}" href="{{ route('admin.section', 'games') }}"><span class="side-icon">◈</span>Дисциплины</a>
 </nav>
-<div class="side-bottom"><a class="side-link" href="{{ route('dashboard') }}">Личный кабинет</a><a class="side-link" href="{{ route('home') }}">Открыть сайт ↗</a></div>
+<div class="side-bottom"><a class="side-link" href="{{ route('profile.edit') }}">Настройки профиля</a><a class="side-link" href="{{ route('dashboard') }}">Личный кабинет</a><a class="side-link" href="{{ route('home') }}">Открыть сайт ↗</a></div>
 </aside>
 <div class="main">
 <header class="topbar"><span>ARENA X / PLATFORM OPERATIONS</span><div class="top-right"><a href="{{ route('profile.edit') }}">Профиль</a><span>ADMIN · {{ auth()->user()->nickname }}</span><span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->nickname,0,1)) }}</span><form method="POST" action="{{ route('logout') }}">@csrf<button class="logout" type="submit">Выйти</button></form></div></header>
