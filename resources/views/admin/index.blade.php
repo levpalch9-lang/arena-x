@@ -22,8 +22,8 @@
 @media(max-width:720px){.admin{display:block}.sidebar{position:relative;height:auto;padding:14px 15px;border-right:0;border-bottom:1px solid var(--a-line)}.brand{padding-bottom:12px;border:0}.side-label,.side-bottom{display:none}.sidebar nav{display:flex;overflow-x:auto;gap:4px;padding-top:7px}.side-link{white-space:nowrap;padding:8px}.main{padding:0 14px 35px}.topbar{height:54px}.top-right>span,.top-right>a{display:none}.page-head{padding:25px 0 17px;align-items:flex-start;flex-direction:column}.page-head h1{font-size:29px}.stats{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:23px}.section-head{align-items:flex-start;flex-direction:column}.filters input[type=search]{min-width:0;flex:1}.filters input,.filters select{flex:1;min-width:0}.inline-form{flex-wrap:wrap}.inline-form select{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="/css/arena-x.css?v=3">
-    <link rel="stylesheet" href="/css/arena-system.css?v=2">
+<link rel="stylesheet" href="/css/arena-x.css?v=4">
+    <link rel="stylesheet" href="/css/arena-system.css?v=3">
 </head>
 <body>
 <div class="admin">
