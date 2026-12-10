@@ -76,3 +76,7 @@ body:has(.filters) .art.art-fallback .art-label{background:#080b10d9}
  .site-shell .tournament-facts{flex-wrap:wrap;gap:8px!important}
  .site-shell .tournament-meta{flex-wrap:wrap;gap:8px!important}
 }
+
+.site-shell .tournament-art.art-fallback{display:grid!important;place-items:center!important;background:radial-gradient(circle at 70% 20%,#344557,#111923 62%,#0a0e14)!important}
+.site-shell .tournament-art.art-fallback:before{content:attr(data-game);position:absolute;inset:0;display:grid;place-items:center;color:#ffffff22;font-size:clamp(22px,3vw,42px);font-weight:900;letter-spacing:-.08em}
+.site-shell .tournament-art.art-fallback:after{background:linear-gradient(0deg,#080b10b8,transparent 70%)!important}
