@@ -1,14 +1,18 @@
 /* ARENA X — shared tokens and safe cross-page defaults.
-   Page layouts remain owned by their own stylesheets. */
+   Layouts stay page-specific; shared visual language stays consistent. */
 :root{
  --ax-bg:#090b0f;--ax-bg2:#11161d;--ax-panel:#11161d;--ax-panel2:#171f28;
  --ax-line:#26313c;--ax-line-strong:#3b4a58;--ax-text:#f2f4f6;--ax-muted:#9ba7b4;
- --ax-faint:#71808d;--ax-accent:#f0784f;--ax-accent-hover:#ff956f;
+ --ax-faint:#71808d;--ax-accent:#c66b48;--ax-accent-hover:#df9271;
+ --bg:#090b0f;--surface:#11161d;--panel:#11161d;--line:#26313c;
+ --text:#f2f4f6;--muted:#9ba7b4;--accent:#c66b48;
+ --a-bg:#090b0f;--a-surface:#11161d;--a-surface2:#171f28;--a-line:#26313c;
+ --a-text:#f2f4f6;--a-muted:#9ba7b4;--a-accent:#c66b48;--a-soft:#df9271;
  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{background:var(--ax-bg);scroll-behavior:smooth;scroll-padding-top:88px}
-body{min-height:100vh;color:var(--ax-text);font-family:Manrope,Inter,system-ui,-apple-system,sans-serif}
+body{min-height:100vh;background-color:var(--ax-bg)!important;color:var(--ax-text)!important;font-family:Manrope,Inter,system-ui,-apple-system,sans-serif}
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
 button,input,select,textarea{font:inherit}
@@ -23,7 +27,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{
  min-width:0;max-width:100%;background:#0d1218;color:var(--ax-text);
  border:1px solid var(--ax-line-strong);border-radius:7px;outline:none;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--ax-accent);outline:2px solid #f0784f22}
+input:focus,select:focus,textarea:focus{border-color:var(--ax-accent);outline:2px solid #c66b4822}
 input::placeholder,textarea::placeholder{color:var(--ax-faint)}
 button,.button,.btn{cursor:pointer}
 .button-solid,.btn.primary{background:var(--ax-accent);border-color:var(--ax-accent);color:#17110e}
@@ -33,4 +37,16 @@ table{max-width:100%;border-collapse:collapse}
 hr{border:0;border-top:1px solid var(--ax-line)}
 .empty-state,.empty{color:var(--ax-muted)}
 .site-footer{border-color:var(--ax-line);color:var(--ax-muted)}
+/* Resilient tournament covers: failed remote images become designed fallbacks. */
+.tournament-art,.art{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,#344557,#111923 62%,#0a0e14)}
+.tournament-art>img,.art>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.tournament-art>span,.art-label{position:absolute;z-index:2}
+.tournament-art.art-fallback:before,.art.art-fallback:before{
+ content:attr(data-game);position:absolute;inset:0;display:grid;place-items:center;
+ color:#ffffff22;font-size:clamp(22px,3vw,42px);font-weight:900;letter-spacing:-.08em;
+}
+.tournament-art.art-fallback:after,.art.art-fallback:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(0deg,#080b10b8,transparent 70%);
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
