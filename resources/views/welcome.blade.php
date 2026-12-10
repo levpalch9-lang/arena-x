@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/arena-x.css?v=2">
     <link rel="stylesheet" href="/css/arena-system.css?v=2">
-    <link rel="stylesheet" href="/css/arena-refresh.css?v=1">
+    <link rel="stylesheet" href="/css/arena-refresh.css?v=2">
 </head>
 <body>
 <div class="site-shell">
