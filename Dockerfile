@@ -29,4 +29,5 @@ RUN echo 'Listen 10000' > /etc/apache2/ports.conf \
     && echo 'ServerName localhost' >> /etc/apache2/apache2.conf
 
 EXPOSE 10000
-CMD ["sh", "-c", "php artisan migrate --force && php artisan config:cache && php artisan view:cache && apache2-foreground"]
+# Database migrations are managed separately; never block web startup on a DB operation.
+CMD ["sh", "-c", "php artisan config:cache && php artisan view:cache && apache2-foreground"]
