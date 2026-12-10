@@ -4,7 +4,7 @@
 
 body{background-image:linear-gradient(120deg,#101114ed,#101114d9),url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=80");background-size:cover;background-position:center}.panel{box-shadow:0 28px 90px #0009;backdrop-filter:blur(14px);background:#191b20ed;animation:formIn .55s both}button{transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 10px 28px #c66b4833}input:focus,select:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}@keyframes formIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>    <link rel="stylesheet" href="/css/arena-x.css?v=4">
-    <link rel="stylesheet" href="/css/arena-system.css?v=3">
+    <link rel="stylesheet" href="/css/arena-system.css?v=4">
 </head><body><div class="shell"><a class="brand" href="/">ARENA <span>X</span></a><section class="panel"><h1>Создать турнир</h1><p class="muted">Заполни параметры соревнования и опубликуй его в каталоге.</p>@if($errors->any())<p class="error">{{ $errors->first() }}</p>@endif
 <form method="POST" action="{{ route('organizer.tournaments.store') }}">@csrf<div class="grid">
 <div class="wide"><label>Название</label><input name="title" value="{{ old('title') }}" required></div>
