@@ -7,7 +7,7 @@
 
 body{background-image:linear-gradient(120deg,#101114f2,#101114d9),url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1800&q=78");background-size:cover;background-position:center}.panel{box-shadow:0 24px 70px #0008;background:#14191c;animation:formIn .55s both;border-radius:4px}.brand{display:inline-block;transition:transform .2s}.brand:hover{transform:translateY(-2px)}button{transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 10px 28px #c66b4833}.bottom a:hover{text-decoration:underline}@keyframes formIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>    <link rel="stylesheet" href="/css/arena-x.css?v=3">
-    <link rel="stylesheet" href="/css/arena-system.css?v=1">
+    <link rel="stylesheet" href="/css/arena-system.css?v=2">
 </head><body class="auth-login"><main class="panel"><a class="brand" href="/" aria-label="ARENA X — главная"><span class="brand-symbol">A<span>/</span>X</span><span class="brand-name">ARENA <i>X</i></span></a><h1>С возвращением</h1><p class="muted">Войди, чтобы продолжить участие в турнирах.</p>
 @if($errors->any())<div class="error">{{ $errors->first() }}</div>@endif
 <form method="POST" action="{{ route('login.store') }}">@csrf
