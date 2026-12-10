@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/arena-x.css?v=2">
     <link rel="stylesheet" href="/css/arena-system.css?v=1">
+    <link rel="stylesheet" href="/css/arena-refresh.css?v=1">
 </head>
 <body>
 <div class="site-shell">
@@ -94,7 +95,7 @@
                 @forelse($featuredTournaments as $tournament)
                     <a class="tournament-row" href="{{ route('tournaments.show', $tournament) }}">
                         <div class="tournament-art">
-                            <img src="{{ $tournament->cover_url ?: $tournament->game->cover_url }}" alt="Обложка турнира {{ $tournament->title }}" loading="lazy" decoding="async">
+                            <img src="{{ $tournament->cover_url ?: $tournament->game->cover_url }}" alt="Обложка турнира {{ $tournament->title }}" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('art-fallback');this.remove()">
                             <span>{{ $tournament->game->short_name ?? $tournament->game->name }}</span>
                         </div>
                         <div class="tournament-info">
