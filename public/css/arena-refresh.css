@@ -80,3 +80,30 @@ body:has(.filters) .art.art-fallback .art-label{background:#080b10d9}
 .site-shell .tournament-art.art-fallback{display:grid!important;place-items:center!important;background:radial-gradient(circle at 70% 20%,#344557,#111923 62%,#0a0e14)!important}
 .site-shell .tournament-art.art-fallback:before{content:attr(data-game);position:absolute;inset:0;display:grid;place-items:center;color:#ffffff22;font-size:clamp(22px,3vw,42px);font-weight:900;letter-spacing:-.08em}
 .site-shell .tournament-art.art-fallback:after{background:linear-gradient(0deg,#080b10b8,transparent 70%)!important}
+
+/* Final image/layout safety pass */
+.site-shell .tournament-art{isolation:isolate;min-width:0}
+.site-shell .tournament-art>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.site-shell .tournament-art>span{z-index:2}
+.site-shell .tournament-art.art-fallback{background:radial-gradient(ellipse at 70% 20%,#344557 0%,#172330 48%,#0a0e14 100%)!important}
+.site-shell .tournament-art.art-fallback:before{content:attr(data-game);z-index:1;pointer-events:none}
+.site-shell .tournament-art.art-fallback:after{z-index:1;pointer-events:none}
+body:has(.filters) .art{isolation:isolate}
+body:has(.filters) .art>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+body:has(.filters) .art.art-fallback:before{z-index:1;pointer-events:none}
+body:has(.filters) .art.art-fallback:after{z-index:1;pointer-events:none}
+@media(min-width:1100px){
+ .site-shell .tournament-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .site-shell .tournament-row{grid-template-columns:190px minmax(0,1fr) 22px;min-height:190px}
+ .site-shell .tournament-art{height:100%;min-height:190px}
+}
+@media(max-width:980px){
+ .site-shell .hero{grid-template-columns:1fr 1fr;gap:28px;min-height:560px}
+ .site-shell .hero-visual{height:430px}
+}
+@media(max-width:680px){
+ .site-shell .hero{grid-template-columns:1fr;min-height:0;padding:48px 0}
+ .site-shell .hero-visual{height:340px}
+ .site-shell .hero-stats{gap:18px;margin-top:34px;flex-wrap:wrap}
+ .site-shell .hero-stats p{display:none}
+}
