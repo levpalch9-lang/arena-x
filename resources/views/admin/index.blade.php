@@ -23,7 +23,7 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
 </style>
 <link rel="stylesheet" href="/css/arena-x.css?v=3">
-    <link rel="stylesheet" href="/css/arena-system.css?v=1">
+    <link rel="stylesheet" href="/css/arena-system.css?v=2">
 </head>
 <body>
 <div class="admin">
