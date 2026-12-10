@@ -1,0 +1,78 @@
+/* ARENA X — visual rebuild for landing and tournament catalogue */
+:root{--ax-bg:#090b0f;--ax-panel:#11161d;--ax-line:#252e39;--ax-accent:#f0784f;--ax-muted:#9ba7b4}
+html,body{background:#090b0f!important}
+.site-shell,.shell{width:min(1280px,calc(100% - 64px))!important;max-width:1280px!important}
+body:has(.filters) .shell{max-width:1280px!important}
+body:has(.filters) header{height:82px!important;border-bottom:1px solid #252e39!important}
+body:has(.filters) .intro{padding:76px 0 34px!important}
+body:has(.filters) .intro h1{font-size:clamp(46px,5.2vw,72px)!important;letter-spacing:-.075em!important;max-width:760px}
+body:has(.filters) .intro p{font-size:14px!important;max-width:560px;line-height:1.8}
+body:has(.filters) .filters{display:grid!important;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr)) auto!important;gap:10px!important;padding:14px!important;background:#11161d!important;border:1px solid #252e39!important;border-radius:12px!important;margin:28px 0 30px!important}
+body:has(.filters) .filters input,body:has(.filters) .filters select{height:48px!important;border-radius:7px!important}
+body:has(.filters) .filters button{min-height:48px!important;border-radius:7px!important;white-space:nowrap}
+body:has(.filters) .toolbar{margin:0 0 16px!important}
+body:has(.filters) .toolbar strong{font-size:17px!important}
+body:has(.filters) .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;border:0!important;padding-bottom:54px!important}
+body:has(.filters) .card{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important;background:#11161d!important;border:1px solid #252e39!important;border-radius:12px!important;animation:none!important;transition:transform .22s,border-color .22s,box-shadow .22s!important}
+body:has(.filters) .card:hover{transform:translateY(-5px)!important;background:#141b23!important;border-color:#485665!important;box-shadow:0 20px 50px #0007!important}
+body:has(.filters) .art{height:210px!important;min-height:210px!important;flex:none!important;position:relative!important;overflow:hidden!important;background:radial-gradient(circle at 70% 20%,#394858,#151b24 55%,#0d1117)!important;filter:none!important}
+body:has(.filters) .art>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;filter:none!important;transition:transform .5s!important}
+body:has(.filters) .card:hover .art>img{transform:scale(1.05)!important}
+body:has(.filters) .art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05080a05 25%,#080b10b8 100%)!important;pointer-events:none}
+body:has(.filters) .art-label{z-index:2;left:18px!important;bottom:16px!important;padding:6px 9px;background:#090d12b8;border:1px solid #ffffff24;border-radius:4px;color:#ff9a76!important;font-size:9px!important;letter-spacing:.14em}
+body:has(.filters) .card-body{display:flex!important;flex:1;flex-direction:column;padding:20px!important;background:transparent!important}
+body:has(.filters) .meta-top{align-items:center;font-size:9px!important;gap:10px!important;flex-wrap:wrap}
+body:has(.filters) .state{color:#ff9874!important}
+body:has(.filters) .card h2{font-size:23px!important;line-height:1.12!important;letter-spacing:-.055em!important;margin:14px 0 8px!important}
+body:has(.filters) .desc{font-size:12px!important;line-height:1.65!important;min-height:58px!important}
+body:has(.filters) .facts{justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px 16px!important;margin-top:auto!important;padding-top:16px!important;font-size:10px!important;color:#c3ccd5!important}
+body:has(.filters) .open{padding-top:15px!important;margin-top:14px!important;border-top:1px solid #252e39;color:#ff9874!important}
+body:has(.filters) footer{padding:25px 0 38px!important;border-color:#252e39!important}
+body:has(.filters) .pagination{padding-bottom:50px}
+body:has(.filters) .art.art-fallback{display:grid!important;place-items:center!important}
+body:has(.filters) .art.art-fallback:before{content:attr(data-game);position:absolute;inset:0;display:grid;place-items:center;color:#ffffff17;font-size:clamp(34px,5vw,64px);font-weight:900;letter-spacing:-.08em}
+body:has(.filters) .art.art-fallback:after{background:linear-gradient(135deg,#151e2b55,#080b10cc)!important}
+body:has(.filters) .art.art-fallback .art-label{background:#080b10d9}
+.site-shell .section-block{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:82px 0 76px!important}
+.site-shell .section-heading{margin-bottom:26px!important}
+.site-shell .discipline-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;border:0!important}
+.site-shell .discipline-row{min-height:112px!important;display:grid!important;grid-template-columns:34px 1fr 22px!important;gap:12px!important;padding:20px!important;background:#11161d!important;border:1px solid #252e39!important;border-radius:10px!important}
+.site-shell .discipline-row:hover{padding-left:20px!important;background:#151d26!important;border-color:#465565!important}
+.site-shell .discipline-row strong{font-size:17px!important}
+.site-shell .discipline-type{display:none!important}
+.site-shell .discipline-no{font-size:10px;font-weight:800}
+.site-shell .tournament-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;border:0!important}
+.site-shell .tournament-row{grid-template-columns:180px minmax(0,1fr) 18px!important;gap:18px!important;padding:0!important;overflow:hidden!important;background:#11161d!important;border:1px solid #252e39!important;border-radius:10px!important}
+.site-shell .tournament-row:hover{background:#151d26!important;border-color:#465565!important}
+.site-shell .tournament-art{height:176px!important;filter:none!important;background:#18212b!important}
+.site-shell .tournament-art>img{filter:none!important}
+.site-shell .tournament-info{padding:17px 0!important}
+.site-shell .tournament-info h3{font-size:19px!important;line-height:1.2!important}
+.site-shell .tournament-info p{font-size:11px!important;line-height:1.6!important}
+.site-shell .tournament-arrow{margin-right:15px}
+.site-shell .match-row{border-color:#252e39!important}
+.site-shell .about-band{background:transparent!important;border:0!important;border-radius:0!important}
+@media(max-width:980px){
+ body:has(.filters) .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .site-shell .discipline-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .site-shell .tournament-list{grid-template-columns:1fr!important}
+}
+@media(max-width:680px){
+ .site-shell,.shell{width:calc(100% - 32px)!important}
+ body:has(.filters) .intro{padding:48px 0 26px!important}
+ body:has(.filters) .filters{grid-template-columns:1fr 1fr!important}
+ body:has(.filters) .filters input{grid-column:1/-1}
+ body:has(.filters) .filters button{grid-column:1/-1}
+ body:has(.filters) .grid{grid-template-columns:1fr!important}
+ body:has(.filters) .art{height:205px!important;min-height:205px!important}
+ .site-shell .section-block{padding:55px 0!important}
+ .site-shell .discipline-list{grid-template-columns:1fr!important}
+ .site-shell .discipline-row{min-height:78px!important}
+ .site-shell .tournament-row{grid-template-columns:112px minmax(0,1fr) 12px!important;gap:12px!important}
+ .site-shell .tournament-art{height:130px!important}
+ .site-shell .tournament-info{padding:12px 0!important}
+ .site-shell .tournament-info h3{font-size:15px!important}
+ .site-shell .tournament-info p{display:none!important}
+ .site-shell .tournament-facts{flex-wrap:wrap;gap:8px!important}
+ .site-shell .tournament-meta{flex-wrap:wrap;gap:8px!important}
+}
