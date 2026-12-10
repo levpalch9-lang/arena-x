@@ -94,7 +94,7 @@
             <div class="tournament-list">
                 @forelse($featuredTournaments as $tournament)
                     <a class="tournament-row" href="{{ route('tournaments.show', $tournament) }}">
-                        <div class="tournament-art">
+                        <div class="tournament-art" data-game="{{ $tournament->game->short_name ?? $tournament->game->name ?? 'ARENA X' }}">
                             <img src="{{ $tournament->cover_url ?: $tournament->game->cover_url }}" alt="Обложка турнира {{ $tournament->title }}" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('art-fallback');this.remove()">
                             <span>{{ $tournament->game->short_name ?? $tournament->game->name }}</span>
                         </div>
